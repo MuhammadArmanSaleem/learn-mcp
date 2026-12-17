@@ -4,7 +4,7 @@ Live MCP URL: _pending deployment at https://learn-mcp-step-02.<account>.workers
 
 Step 02 uses its own Cloudflare Worker `learn-mcp-step-02` and a dedicated Workers KV namespace bound as `NOTES`. `npm run typecheck`, `npm test -- --run` and `npm run build` passed in the ChatGPT cloud workspace on 16 December 2026. The tests create, list, read and delete a demo note across independent calls and check invalid input.
 
-Before deploying, create the KV namespace `learn-mcp-step-02-notes` using `npx cf kv namespaces create --title learn-mcp-step-02-notes` in an authenticated environment, or create it in Cloudflare's dashboard. Put its returned ID in `cloudflare.config.ts` as `bindings.kv({ id: "..." })`. The temporary `bindings.kv()` setting allows local tests, but explicit ID pins production to the same namespace across deployments. Configure a separate GitHub build for this step with root directory `step-02-tool-design`, build command `npx cf build`, and deploy command `npx cf deploy --prebuilt`.
+The user created the dedicated KV namespace `learn-mcp-step-02-notes`, ID `c4bc2fde071640f8a4294c1abf995e59`. Its ID is pinned in `cloudflare.config.ts` so future deployments keep the same notes. Configure a separate GitHub build for this step with root directory `step-02-tool-design`, build command `npx cf build`, and deploy command `npx cf deploy --prebuilt`.
 
 This step has no sign-in. Anyone with the URL may call the write tools. Use invented test notes only, never private customer records. Workers KV can take time to make a write visible in another region.
 
