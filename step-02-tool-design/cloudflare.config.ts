@@ -7,7 +7,7 @@ export default defineConfig({
 		compatibilityDate: "2026-12-16",
 		entrypoint,
 		env: {
-			NOTES: bindings.kv(),
+			NOTES: bindings.kv({ id: "c4bc2fde071640f8a4294c1abf995e59" }),
 		},
 	},
 });
